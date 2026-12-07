@@ -1,0 +1,6 @@
+.env
+服务器/data/
+服务器/run/
+备份/
+__pycache__/
+*.pyc

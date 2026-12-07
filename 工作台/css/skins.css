@@ -1,0 +1,334 @@
+/* ==========================================================================
+   工作台引擎 · 皮肤（4 套，全部通过 :root 变量切换，零 JS 侵入）
+   要点：暗色皮肤文字必须够亮，浅色皮肤文字必须够深；对比度 ≥ 4.5:1
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1) OBSIDIAN · 暗黑曜石（默认）
+   深空黑底 + 荧光薄荷青绿，玻璃质感，科技感最强
+   -------------------------------------------------------------------------- */
+html[data-skin="obsidian"]{
+  --bg:#080B0F;
+  --glow-1:rgba(46,230,168,.10);
+  --glow-2:rgba(56,132,255,.08);
+  --grid:rgba(255,255,255,.028);
+  --grid-op:.9;
+
+  --side-bg:rgba(12,17,23,.86);
+  --top-bg:rgba(9,13,18,.78);
+  --panel:#0E141B;
+  --panel-2:#121A22;
+  --panel-hi:#18222C;
+  --pop-bg:rgba(16,22,30,.96);
+
+  --line:rgba(255,255,255,.075);
+  --line-2:rgba(255,255,255,.045);
+  --hairline:rgba(255,255,255,.14);
+  --hairline-soft:rgba(255,255,255,.06);
+
+  --ink:#E9F0F6;
+  --ink-2:#A2B2C1;
+  --ink-3:#6B7C8C;
+
+  --brand:#2EE6A8;
+  --brand-2:#38C7FF;
+  --brand-ink:#03150F;
+  --brand-soft:rgba(46,230,168,.12);
+  --brand-line:rgba(46,230,168,.34);
+  --brand-glow:rgba(46,230,168,.30);
+  --brand-shadow:rgba(46,230,168,.22);
+  --grad-brand:linear-gradient(135deg,#2EE6A8 0%,#18C0D8 100%);
+
+  --ok:#34D399;   --ok-soft:rgba(52,211,153,.14);
+  --warn:#F2B33D; --warn-soft:rgba(242,179,61,.14);
+  --danger:#FF6B6B; --danger-soft:rgba(255,107,107,.14);
+  --danger-line:rgba(255,107,107,.34); --danger-glow:rgba(255,107,107,.35);
+  --info:#4EA8FF; --info-soft:rgba(78,168,255,.14);
+  --up:#34D399;   --up-soft:rgba(52,211,153,.13);
+  --down:#FF6B6B; --down-soft:rgba(255,107,107,.13);
+
+  --nav-hover:rgba(255,255,255,.045);
+  --nav-active:rgba(46,230,168,.10);
+  --row-hover:rgba(255,255,255,.035);
+  --th-bg:rgba(255,255,255,.022);
+  --progress-bg:rgba(255,255,255,.07);
+  --kbd-bg:rgba(255,255,255,.06);
+  --scroll:rgba(255,255,255,.13);
+  --scroll-hi:rgba(255,255,255,.24);
+  --sheen:rgba(255,255,255,.10);
+  --overlay:rgba(3,6,9,.62);
+
+  --shadow-1:0 1px 2px rgba(0,0,0,.34),0 8px 26px rgba(0,0,0,.28);
+  --shadow-2:0 2px 6px rgba(0,0,0,.4),0 18px 46px rgba(0,0,0,.44),0 0 0 1px rgba(46,230,168,.10);
+  --pop-shadow:rgba(0,0,0,.62);
+
+  --kpi-grad:linear-gradient(96deg,#EAF6FF 0%,#2EE6A8 78%);
+}
+
+/* --------------------------------------------------------------------------
+   2) AURORA · 极光深蓝
+   靛蓝夜空 + 紫青双色渐变，高级感、发布会质感
+   -------------------------------------------------------------------------- */
+html[data-skin="aurora"]{
+  --bg:#070919;
+  --glow-1:rgba(124,92,255,.16);
+  --glow-2:rgba(53,214,237,.10);
+  --grid:rgba(150,160,255,.035);
+  --grid-op:1;
+
+  --side-bg:rgba(11,14,36,.86);
+  --top-bg:rgba(8,10,28,.76);
+  --panel:#0D1128;
+  --panel-2:#121736;
+  --panel-hi:#1A2148;
+  --pop-bg:rgba(15,19,46,.96);
+
+  --line:rgba(165,175,255,.11);
+  --line-2:rgba(165,175,255,.065);
+  --hairline:rgba(190,200,255,.20);
+  --hairline-soft:rgba(150,160,255,.08);
+
+  --ink:#EAEDFB;
+  --ink-2:#A6AED6;
+  --ink-3:#7179A6;
+
+  --brand:#8B7CFF;
+  --brand-2:#35D6ED;
+  --brand-ink:#0A0722;
+  --brand-soft:rgba(139,124,255,.15);
+  --brand-line:rgba(139,124,255,.38);
+  --brand-glow:rgba(139,124,255,.34);
+  --brand-shadow:rgba(139,124,255,.28);
+  --grad-brand:linear-gradient(135deg,#8B7CFF 0%,#35D6ED 100%);
+
+  --ok:#3DDC97;   --ok-soft:rgba(61,220,151,.14);
+  --warn:#FFC24B; --warn-soft:rgba(255,194,75,.14);
+  --danger:#FF6F91; --danger-soft:rgba(255,111,145,.14);
+  --danger-line:rgba(255,111,145,.34); --danger-glow:rgba(255,111,145,.35);
+  --info:#4FC3F7; --info-soft:rgba(79,195,247,.14);
+  --up:#3DDC97;   --up-soft:rgba(61,220,151,.13);
+  --down:#FF6F91; --down-soft:rgba(255,111,145,.13);
+
+  --nav-hover:rgba(180,190,255,.06);
+  --nav-active:rgba(139,124,255,.14);
+  --row-hover:rgba(180,190,255,.045);
+  --th-bg:rgba(180,190,255,.03);
+  --progress-bg:rgba(180,190,255,.10);
+  --kbd-bg:rgba(180,190,255,.09);
+  --scroll:rgba(180,190,255,.18);
+  --scroll-hi:rgba(180,190,255,.30);
+  --sheen:rgba(200,210,255,.12);
+  --overlay:rgba(4,5,18,.64);
+
+  --shadow-1:0 1px 2px rgba(0,0,0,.38),0 8px 28px rgba(4,6,26,.34);
+  --shadow-2:0 2px 6px rgba(0,0,0,.42),0 20px 50px rgba(6,9,38,.5),0 0 0 1px rgba(139,124,255,.14);
+  --pop-shadow:rgba(4,6,26,.7);
+
+  --kpi-grad:linear-gradient(96deg,#F0F2FF 0%,#8B7CFF 72%,#35D6ED 100%);
+}
+
+/* --------------------------------------------------------------------------
+   3) PORCELAIN · 瓷白商务
+   冷白瓷面 + 宝石蓝，干净克制，适合对外演示与打印感
+   -------------------------------------------------------------------------- */
+html[data-skin="porcelain"]{
+  --bg:#F4F6FA;
+  --glow-1:rgba(37,99,235,.05);
+  --glow-2:rgba(14,165,233,.035);
+  --grid:rgba(15,23,42,.038);
+  --grid-op:.75;
+
+  --side-bg:rgba(255,255,255,.9);
+  --top-bg:rgba(255,255,255,.82);
+  --panel:#FFFFFF;
+  --panel-2:#F7F9FC;
+  --panel-hi:#EEF2F8;
+  --pop-bg:rgba(255,255,255,.98);
+
+  --line:#E4E9F2;
+  --line-2:#EEF1F7;
+  --hairline:rgba(15,23,42,.10);
+  --hairline-soft:rgba(15,23,42,.05);
+
+  --ink:#0F172A;
+  --ink-2:#475569;
+  --ink-3:#8794A6;
+
+  --brand:#2563EB;
+  --brand-2:#0EA5E9;
+  --brand-ink:#FFFFFF;
+  --brand-soft:#EAF1FE;
+  --brand-line:#C3D7FB;
+  --brand-glow:rgba(37,99,235,.18);
+  --brand-shadow:rgba(37,99,235,.22);
+  --grad-brand:linear-gradient(135deg,#2563EB 0%,#0EA5E9 100%);
+
+  --ok:#0F9D6E;   --ok-soft:#E4F7EF;
+  --warn:#B4740B; --warn-soft:#FDF3E2;
+  --danger:#D93B3B; --danger-soft:#FDECEC;
+  --danger-line:#F3C9C9; --danger-glow:rgba(217,59,59,.22);
+  --info:#0369A1; --info-soft:#E2F2FB;
+  --up:#0F9D6E;   --up-soft:#E4F7EF;
+  --down:#D93B3B; --down-soft:#FDECEC;
+
+  --nav-hover:#F1F4F9;
+  --nav-active:#EAF1FE;
+  --row-hover:#F7F9FC;
+  --th-bg:#F7F9FC;
+  --progress-bg:#E9EEF6;
+  --kbd-bg:#F1F4F9;
+  --scroll:#CBD5E3;
+  --scroll-hi:#A9B8CC;
+  --sheen:rgba(37,99,235,.07);
+  --overlay:rgba(15,23,42,.42);
+
+  --shadow-1:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.05);
+  --shadow-2:0 2px 6px rgba(15,23,42,.06),0 16px 38px rgba(15,23,42,.1);
+  --pop-shadow:rgba(15,23,42,.18);
+
+  --kpi-grad:linear-gradient(96deg,#0F172A 0%,#2563EB 88%);
+}
+
+/* --------------------------------------------------------------------------
+   4) JADE · 青玉草绿
+   浅色玉白 + 品牌草绿，取自汇聚学堂品牌色，最适合教育/健康/成长类主题
+   -------------------------------------------------------------------------- */
+html[data-skin="jade"]{
+  --bg:#F3F7F4;
+  --glow-1:rgba(31,157,85,.055);
+  --glow-2:rgba(24,192,168,.04);
+  --grid:rgba(22,36,28,.04);
+  --grid-op:.8;
+
+  --side-bg:rgba(255,255,255,.9);
+  --top-bg:rgba(255,255,255,.82);
+  --panel:#FFFFFF;
+  --panel-2:#F7FBF8;
+  --panel-hi:#EEF6F1;
+  --pop-bg:rgba(255,255,255,.98);
+
+  --line:#E1EBE5;
+  --line-2:#EDF4F0;
+  --hairline:rgba(22,36,28,.10);
+  --hairline-soft:rgba(22,36,28,.05);
+
+  --ink:#16241C;
+  --ink-2:#475C50;
+  --ink-3:#829A8C;
+
+  --brand:#1F9D55;
+  --brand-2:#0FB5A0;
+  --brand-ink:#FFFFFF;
+  --brand-soft:#E7F6EE;
+  --brand-line:#C4E8D6;
+  --brand-glow:rgba(31,157,85,.20);
+  --brand-shadow:rgba(31,157,85,.22);
+  --grad-brand:linear-gradient(135deg,#1F9D55 0%,#0FB5A0 100%);
+
+  --ok:#0F9D6E;   --ok-soft:#E3F7EE;
+  --warn:#B4740B; --warn-soft:#FDF3E2;
+  --danger:#D94B4B; --danger-soft:#FDECEC;
+  --danger-line:#F3C9C9; --danger-glow:rgba(217,75,75,.22);
+  --info:#1D6FB8; --info-soft:#E6F1FB;
+  --up:#0F9D6E;   --up-soft:#E3F7EE;
+  --down:#D94B4B; --down-soft:#FDECEC;
+
+  --nav-hover:#F1F7F3;
+  --nav-active:#E7F6EE;
+  --row-hover:#F7FBF8;
+  --th-bg:#F7FBF8;
+  --progress-bg:#E6EFE9;
+  --kbd-bg:#F1F7F3;
+  --scroll:#C8D9CF;
+  --scroll-hi:#A6C0B1;
+  --sheen:rgba(31,157,85,.07);
+  --overlay:rgba(22,36,28,.42);
+
+  --shadow-1:0 1px 2px rgba(22,36,28,.04),0 4px 16px rgba(22,36,28,.05);
+  --shadow-2:0 2px 6px rgba(22,36,28,.06),0 16px 38px rgba(22,36,28,.1);
+  --pop-shadow:rgba(22,36,28,.18);
+
+  --kpi-grad:linear-gradient(96deg,#16241C 0%,#1F9D55 88%);
+}
+
+
+/* --------------------------------------------------------------------------
+   5) MOSS · 墨绿科技
+   墨绿黑底 + 草绿荧光，取自作者汇聚学堂品牌色，深色科技风
+   -------------------------------------------------------------------------- */
+html[data-skin="moss"]{
+  --bg:#0f1512;
+  --glow-1:rgba(46,230,166,.10);
+  --glow-2:rgba(57,217,138,.07);
+  --grid:rgba(255,255,255,.028);
+  --grid-op:.9;
+
+  --side-bg:rgba(15,21,18,.88);
+  --top-bg:rgba(12,17,15,.8);
+  --panel:#152019;
+  --panel-2:#1a261f;
+  --panel-hi:#202e26;
+  --pop-bg:rgba(18,26,22,.96);
+
+  --line:#1d2a24;
+  --line-2:rgba(255,255,255,.04);
+  --hairline:rgba(46,230,166,.18);
+  --hairline-soft:rgba(255,255,255,.06);
+
+  --ink:#d7ece1;
+  --ink-2:#8fa89b;
+  --ink-3:#6f8a7e;
+
+  --brand:#2ee6a6;
+  --brand-2:#39d98a;
+  --brand-ink:#04201a;
+  --brand-soft:rgba(46,230,166,.12);
+  --brand-line:rgba(46,230,166,.34);
+  --brand-glow:rgba(46,230,166,.30);
+  --brand-shadow:rgba(46,230,166,.22);
+  --grad-brand:linear-gradient(135deg,#2ee6a6 0%,#39d98a 100%);
+
+  --ok:#34d399;   --ok-soft:rgba(52,211,153,.14);
+  --warn:#ffb454; --warn-soft:rgba(255,180,84,.14);
+  --danger:#ff5d6c; --danger-soft:rgba(255,93,108,.14);
+  --danger-line:rgba(255,93,108,.34); --danger-glow:rgba(255,93,108,.35);
+  --info:#4ea8ff; --info-soft:rgba(78,168,255,.14);
+  --up:#34d399;   --up-soft:rgba(52,211,153,.13);
+  --down:#ff5d6c; --down-soft:rgba(255,93,108,.13);
+
+  --nav-hover:rgba(255,255,255,.045);
+  --nav-active:rgba(46,230,166,.10);
+  --row-hover:rgba(255,255,255,.035);
+  --th-bg:rgba(255,255,255,.022);
+  --progress-bg:rgba(255,255,255,.07);
+  --kbd-bg:rgba(255,255,255,.06);
+  --scroll:rgba(255,255,255,.13);
+  --scroll-hi:rgba(255,255,255,.24);
+  --sheen:rgba(255,255,255,.10);
+  --overlay:rgba(4,8,6,.62);
+
+  --shadow-1:0 1px 2px rgba(0,0,0,.34),0 8px 26px rgba(0,0,0,.28);
+  --shadow-2:0 2px 6px rgba(0,0,0,.4),0 18px 46px rgba(0,0,0,.44),0 0 0 1px rgba(46,230,166,.10);
+  --pop-shadow:rgba(0,0,0,.62);
+
+  --kpi-grad:linear-gradient(96deg,#d7ece1 0%,#2ee6a6 78%);
+}
+
+/* 兜底：未匹配到皮肤时按 obsidian 渲染 */
+html:not([data-skin="obsidian"]):not([data-skin="aurora"]):not([data-skin="porcelain"]):not([data-skin="jade"]):not([data-skin="moss"]){
+  --bg:#080B0F;--panel:#0E141B;--ink:#E9F0F6;
+}
+
+/* 皮肤专属的细节点缀：暗色加一层极淡噪点，浅色加一层柔光 */
+html[data-skin="obsidian"] .wb-brand-mark,
+html[data-skin="aurora"] .wb-brand-mark{position:relative;overflow:hidden}
+html[data-skin="obsidian"] .wb-brand-mark::after,
+html[data-skin="aurora"] .wb-brand-mark::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  animation:wb-mark-sweep 4.5s ease-in-out infinite;
+}
+@keyframes wb-mark-sweep{
+  0%,70%{transform:translateX(-120%)}
+  85%,100%{transform:translateX(120%)}
+}

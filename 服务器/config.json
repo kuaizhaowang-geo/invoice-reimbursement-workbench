@@ -1,0 +1,7 @@
+{
+  "webPort": 8392,
+  "apiPort": 8393,
+  "pinPort": false,
+  "project": "发票报销工作台",
+  "proxyPrefix": "/api"
+}
