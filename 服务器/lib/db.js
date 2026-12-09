@@ -16,7 +16,7 @@ function seed() {
     version: 1, seededAt: now,
     meta: { 报销主体: raw.报销主体 || '示例科技有限公司', 报销周期: raw.报销周期 || '2026 年 11 月', 有效金额: raw.有效金额 || 0 },
     users: [
-      { id: 'u-1', user: 'admin', pass: passHash('admin123'), role: '管理员', name: '财务管理员', tenant: 'default', status: '正常', created: now },
+      { id: 'u-1', user: '高老师 AI', pass: passHash('123456'), role: '管理员', name: '高老师 AI', tenant: 'default', status: '正常', created: now },
       { id: 'u-2', user: 'demo', pass: passHash('demo123'), role: '普通用户', name: '报销专员', tenant: 'default', status: '正常', created: now }
     ],
     invoices: (raw.台账 || []).map(function (r, i) { return Object.assign({ id: 'inv-' + String(i + 1).padStart(3, '0'), tenant: 'default', state: '已入账' }, r); }),

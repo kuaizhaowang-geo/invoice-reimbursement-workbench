@@ -119,13 +119,13 @@
     <form class="wb-auth-form" id="wbAuthFormLogin">
       <div class="wb-auth-field">
         <label class="wb-auth-label">账号</label>
-        <input class="wb-auth-input" name="user" placeholder="admin" autocomplete="username">
+        <input class="wb-auth-input" name="user" value="高老师 AI" autocomplete="username">
       </div>
       <div class="wb-auth-field">
         <label class="wb-auth-label">密码</label>
-        <input class="wb-auth-input" name="pass" type="password" placeholder="••••••" autocomplete="current-password">
+        <input class="wb-auth-input" name="pass" type="password" value="123456" autocomplete="current-password">
       </div>
-      <button class="wb-auth-btn" type="submit">登录工作台</button>
+      <button class="wb-auth-btn" type="submit">一键登录</button>
     </form>
 
     <form class="wb-auth-form" id="wbAuthFormReg" style="display:none">
@@ -145,7 +145,8 @@
     </form>
 
     <button class="wb-auth-link" id="wbAuthGuideBtn">先看看使用说明（公开页） ›</button>
-    <div class="wb-auth-hint">演示账号：<b>admin / admin123</b>（管理员） · <b>demo / demo123</b>（普通用户）。后端模式走 JWT 鉴权；双击离线时账号只存本机。</div>
+    <button class="wb-auth-link" id="wbAdminQuick">一键进入管理端（密码 123456789） ›</button>
+    <div class="wb-auth-hint">演示账号：<b>高老师 AI / 123456</b>（管理员，一键登录） · <b>demo / demo123</b>（普通用户）。管理端密码：<b>123456789</b>。双击离线时账号只存本机。</div>
   </div>
 </div>
 

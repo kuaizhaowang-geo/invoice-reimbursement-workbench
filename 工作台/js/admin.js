@@ -198,6 +198,14 @@
     return Promise.resolve(null);
   }
 
+  var ADMIN_PASS = '123456789';
+  function adminGate() {
+    try { if (sessionStorage.getItem('wb.admin.unlocked') === '1') return true; } catch (e) { }
+    var p = prompt('请输入管理端密码：');
+    if (p === ADMIN_PASS) { try { sessionStorage.setItem('wb.admin.unlocked', '1'); } catch (e) { } return true; }
+    toast('管理端密码不对');
+    return false;
+  }
   var lastDraw = 0;
   function draw(force) {
     var s = sub();
@@ -205,6 +213,7 @@
     var sess = g.WBAuth && g.WBAuth.session && g.WBAuth.session();
     if (!sess) return;
     if (sess.role !== '管理员') { toast('管理端仅管理员可访问'); location.hash = '#/m/overview'; return; }
+    if (!adminGate()) return;
     var now = Date.now();
     if (!force && now - lastDraw < 180) return;
     lastDraw = now;
@@ -259,7 +268,37 @@
     if (e && e.stopImmediatePropagation) e.stopImmediatePropagation();
     setTimeout(function () { draw(true); }, 0);
   });
-  document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { draw(true); }, 60); });
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () { draw(true); }, 60);
+    /* 登录页「一键进入管理端」：未登录则自动用演示账号登录后进入 */
+    var q = $('wbAdminQuick');
+    if (q) q.addEventListener('click', function () {
+      var s = g.WBAuth && g.WBAuth.session && g.WBAuth.session();
+      if (s && s.role === '管理员') {
+        try { sessionStorage.setItem('wb.admin.unlocked', '1'); } catch (e) { }
+        location.hash = '#/m/admin'; return;
+      }
+      var f = $('wbAuthFormLogin');
+      if (f && g.WBAuth && !g.WBAuth.session()) {
+        var u = f.querySelector('[name=user]'), p = f.querySelector('[name=pass]');
+        if (u) u.value = '高老师 AI';
+        if (p) p.value = '123456';
+        if (f.requestSubmit) f.requestSubmit();
+        else f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        /* 后端 JWT 登录是异步的：轮询等会话建立后再进管理端 */
+        var tries = 0;
+        (function wait() {
+          tries++;
+          var sess = g.WBAuth && g.WBAuth.session && g.WBAuth.session();
+          if (sess && sess.role === '管理员') {
+            try { sessionStorage.setItem('wb.admin.unlocked', '1'); } catch (e) { }
+            location.hash = '#/m/admin'; return;
+          }
+          if (tries < 25) setTimeout(wait, 200);
+        })();
+      }
+    });
+  });
   inject();
-  g.WBAdmin = { draw: draw, subs: SUBS };
+  g.WBAdmin = { draw: draw, subs: SUBS, unlock: adminGate };
 })(window);

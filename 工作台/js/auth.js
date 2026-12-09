@@ -7,7 +7,7 @@
   var USERS_KEY = 'wb.auth.users';
   var SESSION_KEY = 'wb.auth.session';
   var DEF_USERS = [
-    { user: 'admin', pass: hash('admin123'), role: '管理员', name: '财务管理员' },
+    { user: '高老师 AI', pass: hash('123456'), role: '管理员', name: '高老师 AI' },
     { user: 'demo', pass: hash('demo123'), role: '普通用户', name: '报销专员' }
   ];
 
